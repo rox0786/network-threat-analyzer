@@ -1,0 +1,38 @@
+{
+  "sample_type": "Curated, anonymized lab reference summary; not a verbatim v1.1 export",
+  "case": "Authentication and DNS investigation",
+  "lab_hosts": [
+    "192.0.2.10",
+    "192.0.2.20"
+  ],
+  "statistics": {
+    "total_packets": 15644,
+    "lab_packets": 77,
+    "lab_tcp_packets": 75,
+    "lab_udp_packets": 2,
+    "ftp_530_responses": 5,
+    "ftp_230_responses": 1,
+    "plaintext_ftp_pass_observed": true,
+    "direct_lab_dns_queries": 1,
+    "direct_lab_nxdomain_responses": 1
+  },
+  "alerts": [
+    {
+      "severity": "MEDIUM",
+      "type": "Repeated FTP Failure Responses",
+      "source": "",
+      "destination": "",
+      "details": "5 FTP 530 responses",
+      "mitre": "Possible T1110"
+    },
+    {
+      "severity": "HIGH",
+      "type": "Plaintext Credential Exposure",
+      "source": "",
+      "destination": "",
+      "details": "Unencrypted FTP PASS commands detected",
+      "mitre": "N/A"
+    }
+  ],
+  "disposition": "Authorized lab validation; no unauthorized compromise established"
+}

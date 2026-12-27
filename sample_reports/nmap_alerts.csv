@@ -1,0 +1,2 @@
+severity,type,source,destination,details,mitre
+MEDIUM,Potential TCP Port Scan,192.0.2.10,192.0.2.20,1000 unique destination ports,T1046

@@ -1,0 +1,18 @@
+{
+  "sample_type": "Curated, anonymized lab reference summary; not a verbatim v1.1 export",
+  "case": "HTTP investigation",
+  "lab_hosts": [
+    "192.0.2.10",
+    "192.0.2.20"
+  ],
+  "statistics": {
+    "total_packets": 3060,
+    "lab_packets": 31,
+    "lab_tcp_packets": 31,
+    "http_head_requests": 3,
+    "http_200_responses": 1,
+    "http_404_responses": 2
+  },
+  "alerts": [],
+  "disposition": "Authorized lab validation; no unauthorized compromise established"
+}

@@ -1,0 +1,30 @@
+{
+  "sample_type": "Curated, anonymized lab reference summary; not a verbatim v1.1 export",
+  "case": "Network reconnaissance",
+  "lab_hosts": [
+    "192.0.2.10",
+    "192.0.2.20"
+  ],
+  "statistics": {
+    "total_packets": 16537,
+    "lab_packets": 5573,
+    "lab_tcp_packets": 4102,
+    "lab_udp_packets": 984,
+    "lab_icmp_packets_both_directions": 487,
+    "initial_syn": 2010,
+    "syn_ack": 46,
+    "unique_tcp_destination_ports": 1000,
+    "distinct_tcp_ports_with_syn_ack": 23
+  },
+  "alerts": [
+    {
+      "severity": "MEDIUM",
+      "type": "Potential TCP Port Scan",
+      "source": "192.0.2.10",
+      "destination": "192.0.2.20",
+      "details": "1000 unique destination ports",
+      "mitre": "T1046"
+    }
+  ],
+  "disposition": "Authorized lab validation; no unauthorized compromise established"
+}

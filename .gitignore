@@ -1,0 +1,27 @@
+# Private packet captures and generated reports
+captures/
+reports/
+*.pcap
+*.pcapng
+*.cap
+*.pcap.gz
+*.pcapng.gz
+*.cap.gz
+# Credentials, keys, local settings
+.env
+.env.*
+*.pem
+*.key
+*.log
+# Python and environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

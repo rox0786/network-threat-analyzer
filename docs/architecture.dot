@@ -1,0 +1,18 @@
+digraph analyzer {
+  graph [bgcolor="white", rankdir=TB, pad=0.25, nodesep=0.4, ranksep=0.45, fontname="DejaVu Sans", label="", dpi=140];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, color="#39526a", fillcolor="#eff5fa", fontcolor="#152f44", margin="0.22,0.15"];
+  edge [color="#688197", arrowsize=0.7, penwidth=1.4, fontname="DejaVu Sans", fontsize=9];
+  input [label="Private PCAP / PCAPNG\nCapture file", fillcolor="#e4edf5"];
+  reader [label="Scapy PcapReader\nStream one packet at a time"];
+  scope [label="IPv4 host-pair filter\nExclude unrelated traffic", fillcolor="#dceef6"];
+  tcp [label="TCP\nFlags, destination ports\nFTP and HTTP indicators"];
+  udp [label="UDP / DNS\nQueries and response codes"];
+  icmp [label="ICMP\nPort-unreachable responses"];
+  rules [label="Counters and detection rules\nCapture-wide thresholds", fillcolor="#fff0d8", color="#b07625"];
+  output [label="Terminal summary\nJSON report + CSV alerts", fillcolor="#e1f3e9", color="#267a59"];
+  input -> reader -> scope;
+  scope -> tcp; scope -> udp; scope -> icmp;
+  {rank=same; tcp; udp; icmp}
+  tcp -> rules; udp -> rules; icmp -> rules;
+  rules -> output;
+}
